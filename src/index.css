@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { @apply bg-slate-900 text-slate-200; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+.slide-enter { @apply opacity-0 translate-y-2; }
+.slide-enter-active { @apply opacity-100 translate-y-0 transition-all duration-300; }

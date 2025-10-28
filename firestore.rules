@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+
+    // Public read for current week leaderboard, limited write
+    match /leaderboards/{week}/players/{uid} {
+      allow read: if true;
+      // A user can write only their own player doc, and only specific fields
+      allow create, update: if isSignedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','displayName','country','score','createdAt','updatedAt'])
+        && request.resource.data.score is number;
+      allow delete: if false;
+    }
+
+    // Winners snapshots are read-only
+    match /winners/{week} {
+      allow read: if true;
+      allow write: if false; // only Cloud Functions with Admin SDK
+    }
+  }
+}
